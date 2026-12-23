@@ -218,7 +218,8 @@ cleanup establishes that no sandbox remains.
 
 `WORKER_REPOSITORY_AGE_KEYS_JSON_FILE` points to a gateway-only secret whose JSON
 maps organization IDs to repository IDs to scoped age identity text. Keep that
-map encrypted in fnox source. It must contain project agent identities, never
+map encrypted in the private configuration of the deployment, never in this
+public repository, not even encrypted. It must contain project agent identities, never
 toolbox, operator, release or production identities. The gateway selects only
 the durable run's organization/repository binding, then sends that identity on
 stdin to its workspace helper under the worker UID. Both OMP and launched T3
